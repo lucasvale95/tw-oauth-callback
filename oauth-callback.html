@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OAuth Callback</title>
+</head>
+<body>
+  <h1>OAuth Callback</h1>
+  <p id="info">Aguardando código...</p>
+
+  <script>
+    // Pega o "code" da URL
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+
+    if (code) {
+      document.getElementById('info').innerText = "Código OAuth: " + code;
+      console.log("Código OAuth recebido:", code);
+
+      // Copia automaticamente para o clipboard
+      navigator.clipboard.writeText(code).then(() => {
+        console.log("Código copiado para o clipboard!");
+      });
+    } else {
+      document.getElementById('info').innerText = "Nenhum código encontrado na URL.";
+    }
+  </script>
+</body>
+</html>
